@@ -16,6 +16,7 @@ public final class Config {
     public int fadeSeconds = 3;
     public int maxHighlights = 3;         // 1-10
     public boolean redFurthest = false;
+    public boolean differentColours = true;
     public boolean pauseTimerInScreens = true;
 
     public void save() {
