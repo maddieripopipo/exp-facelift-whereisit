@@ -1,9 +1,10 @@
 {
   "category.whereisit": "WhereIsIt",
   "key.whereisit.find": "Find held or hovered item",
-  "whereisit.options": "WhereIsIt...",
+  "whereisit.options": "Where Is It?",
   "whereisit.settings.title": "WhereIsIt Settings",
   "whereisit.settings.max": "Max nearest chests: %s",
+  "whereisit.settings.colours": "Different highlight colours",
   "whereisit.settings.red": "Highlight furthest chest in red",
   "whereisit.settings.duration": "Highlight duration: %ss",
   "whereisit.settings.fade": "Fade-out: %ss",
