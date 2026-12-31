@@ -23,30 +23,38 @@ public final class SettingsScreen extends Screen {
         this.parent = parent;
     }
 
+    private int top() {
+        return Math.max(22, height / 2 - 104);
+    }
+
     @Override
     protected void init() {
         Config c = WhereIsItClient.config;
-        int x = width / 2 - 100, y = height / 6;
+        int x = width / 2 - 100, y = top();
 
         addDrawableChild(new IntSlider(x, y, "max", 1, 10, c.maxHighlights, v -> {
             c.maxHighlights = v;
-            redToggle.active = v >= 2;
+            redToggle.active = c.differentColours && v >= 2;
         }));
-        redToggle = addDrawableChild(toggle(x, y + 24, "red", c.redFurthest, v -> c.redFurthest = v));
-        redToggle.active = c.maxHighlights >= 2;
-        addDrawableChild(new IntSlider(x, y + 48, "duration", 1, 60, c.highlightSeconds, v -> c.highlightSeconds = v));
-        addDrawableChild(new IntSlider(x, y + 72, "fade", 0, 10, c.fadeSeconds, v -> c.fadeSeconds = v));
-        addDrawableChild(toggle(x, y + 96, "persist", c.persist, v -> {
+        addDrawableChild(toggle(x, y + 24, "colours", c.differentColours, v -> {
+            c.differentColours = v;
+            redToggle.active = v && c.maxHighlights >= 2;
+        }));
+        redToggle = addDrawableChild(toggle(x, y + 48, "red", c.redFurthest, v -> c.redFurthest = v));
+        redToggle.active = c.differentColours && c.maxHighlights >= 2;
+        addDrawableChild(new IntSlider(x, y + 72, "duration", 1, 60, c.highlightSeconds, v -> c.highlightSeconds = v));
+        addDrawableChild(new IntSlider(x, y + 96, "fade", 0, 10, c.fadeSeconds, v -> c.fadeSeconds = v));
+        addDrawableChild(toggle(x, y + 120, "persist", c.persist, v -> {
             c.persist = v;
             Memory.sync();
         }));
-        addDrawableChild(toggle(x, y + 120, "pause", c.pauseTimerInScreens, v -> c.pauseTimerInScreens = v));
+        addDrawableChild(toggle(x, y + 144, "pause", c.pauseTimerInScreens, v -> c.pauseTimerInScreens = v));
         keyButton = addDrawableChild(ButtonWidget.builder(keyLabel(), b -> {
             listening = true;
             b.setMessage(Text.translatable("whereisit.settings.press_key"));
-        }).dimensions(x, y + 144, 200, 20).build());
+        }).dimensions(x, y + 168, 200, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), b -> close())
-                .dimensions(x, y + 172, 200, 20).build());
+                .dimensions(x, y + 196, 200, 20).build());
     }
 
     private CyclingButtonWidget<Boolean> toggle(int x, int y, String key, boolean initial,
@@ -87,7 +95,7 @@ public final class SettingsScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context);
-        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, Math.max(8, height / 6 - 20), 0xFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, top() - 14, 0xFFFFFF);
         super.render(context, mouseX, mouseY, delta);
     }
 
