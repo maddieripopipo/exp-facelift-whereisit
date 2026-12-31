@@ -78,7 +78,7 @@ public final class Highlighter {
         int x = context.getScaledWindowWidth() / 2 + offset;
         int y = context.getScaledWindowHeight() - 29; // XP bar top
         context.fill(x - 3, y - 1, x + 4, y + 6, 0xFF000000);
-        context.fill(x - 2, y, x + 3, y + 5, 0xFF55FF55);
+        context.fill(x - 2, y, x + 3, y + 5, WhereIsItClient.config.differentColours ? 0xFF55FF55 : 0xFF60C0FF);
     }
 
     public static void render(WorldRenderContext ctx) {
@@ -103,9 +103,11 @@ public final class Highlighter {
         BufferBuilder buffer = tessellator.getBuffer();
         buffer.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
         for (int i = 0; i < boxes.size(); i++) { // boxes are nearest-first
-            boolean red = WhereIsItClient.config.redFurthest && i > 0 && i == boxes.size() - 1;
-            int dark = i == 0 ? 0x00A030 : red ? 0xB00000 : 0x1040C0;
-            int light = i == 0 ? 0x80FF80 : red ? 0xFF7070 : 0x60C0FF;
+            boolean colours = WhereIsItClient.config.differentColours;
+            boolean green = colours && i == 0;
+            boolean red = colours && WhereIsItClient.config.redFurthest && i > 0 && i == boxes.size() - 1;
+            int dark = green ? 0x00A030 : red ? 0xB00000 : 0x1040C0;
+            int light = green ? 0x80FF80 : red ? 0xFF7070 : 0x60C0FF;
             float r = mix(dark >> 16, light >> 16, wave), g = mix(dark >> 8, light >> 8, wave), bl = mix(dark, light, wave);
             Box local = boxes.get(i).offset(-cam.x, -cam.y, -cam.z);
             WorldRenderer.drawBox(matrices, buffer, local.expand(0.01), r, g, bl, fade);
