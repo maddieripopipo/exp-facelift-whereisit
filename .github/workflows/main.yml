@@ -1,4 +1,4 @@
-name: Build WhereIsIt-1.0.0
+name: Build WhereIsIt
 
 on:
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
       - name: Upload built JAR
         uses: actions/upload-artifact@v4
         with:
-          name: WhereIsIt-1.0.0
+          name: WhereIsIt-1.0.3
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
