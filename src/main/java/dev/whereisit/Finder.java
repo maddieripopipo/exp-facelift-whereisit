@@ -34,7 +34,6 @@ public final class Finder {
             if (screen == null) client.player.sendMessage(Text.literal("Hold an item to search for it"), true);
             return;
         }
-        client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f));
 
         // Refresh the open container first so results aren't stale
         BlockPos open = screen instanceof HandledScreen<?> h ? ContainerTracker.capture(h) : null;
@@ -43,6 +42,11 @@ public final class Finder {
         List<Memory.Entry> found = Memory.find(client.world, id, from);
 
         boolean alsoOpen = open != null && found.removeIf(e -> e.pos().equals(open));
+        // XP ping if it's stored somewhere, low noteblock "bonk" if not
+        boolean stored = alsoOpen || !found.isEmpty();
+        client.getSoundManager().play(PositionedSoundInstance.master(
+                stored ? SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP : SoundEvents.BLOCK_NOTE_BLOCK_BASS.value(),
+                stored ? 1.0f : 0.6f));
         if (found.isEmpty()) {
             Highlighter.show(client, List.of(), Text.empty().append(stack.getName())
                     .append(alsoOpen ? ": only in this container" : ": not found in remembered chests")
