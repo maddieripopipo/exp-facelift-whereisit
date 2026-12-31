@@ -1,0 +1,14 @@
+{
+  "category.whereisit": "WhereIsIt",
+  "key.whereisit.find": "Find held or hovered item",
+  "whereisit.options": "WhereIsIt...",
+  "whereisit.settings.title": "WhereIsIt Settings",
+  "whereisit.settings.max": "Max nearest chests: %s",
+  "whereisit.settings.red": "Highlight furthest chest in red",
+  "whereisit.settings.duration": "Highlight duration: %ss",
+  "whereisit.settings.fade": "Fade-out: %ss",
+  "whereisit.settings.persist": "Save memory between sessions",
+  "whereisit.settings.pause": "Pause timer in screens",
+  "whereisit.settings.key": "Search key: %s",
+  "whereisit.settings.press_key": "> Press a key or mouse button <"
+}
