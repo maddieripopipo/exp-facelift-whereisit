@@ -10,6 +10,7 @@
   "whereisit.settings.fade": "Fade-out: %ss",
   "whereisit.settings.persist": "Save memory between sessions",
   "whereisit.settings.pause": "Pause timer in screens",
+  "whereisit.settings.locator": "Bar Guide (buggy n ugly, just don't)",
   "whereisit.settings.key": "Search key: %s",
   "whereisit.settings.press_key": "> Press a key or mouse button <"
 }
