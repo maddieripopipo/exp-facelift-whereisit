@@ -68,7 +68,7 @@ public final class Highlighter {
     /** Dot on the XP bar: left/right of where you're looking, pinned to the ends if behind. */
     public static void renderHud(DrawContext context, float tickDelta) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (ticks <= 0 || boxes.isEmpty() || client.player == null || client.world == null
+        if (!WhereIsItClient.config.xpLocator || ticks <= 0 || boxes.isEmpty() || client.player == null || client.world == null
                 || client.options.hudHidden
                 || !client.world.getRegistryKey().getValue().toString().equals(dim)) return;
         Vec3d to = boxes.get(0).getCenter().subtract(client.player.getLerpedPos(tickDelta));
