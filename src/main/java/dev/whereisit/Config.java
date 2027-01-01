@@ -18,6 +18,7 @@ public final class Config {
     public boolean redFurthest = false;
     public boolean differentColours = true;
     public boolean pauseTimerInScreens = true;
+    public boolean xpLocator = false; // buggy, ugly, and should be avoided </3
 
     public void save() {
         try {
